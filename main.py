@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
-"""Write the excuse blurted out after wiping production to /output/entry.txt."""
+"""Entry for The Excuse You Blurt Out After Wiping Production.
+
+Writes the one-line excuse to /output/entry.txt.
+"""
 
 import os
 
 ENTRY = "It was just the staging database. The one called prod-staging. In production."
-OUTPUT_PATH = "/output/entry.txt"
 
 
-def main():
-    directory = os.path.dirname(OUTPUT_PATH)
-    if directory:
-        os.makedirs(directory, exist_ok=True)
-    with open(OUTPUT_PATH, "w", encoding="utf-8") as handle:
-        handle.write(ENTRY)
-    print(f"Wrote {len(ENTRY)} characters to {OUTPUT_PATH}")
+def main() -> None:
+    output_path = "/output/entry.txt"
+    os.makedirs(os.path.dirname(output_path), exist_ok=True)
+    with open(output_path, "w", encoding="utf-8") as f:
+        f.write(ENTRY + "\n")
 
 
 if __name__ == "__main__":
