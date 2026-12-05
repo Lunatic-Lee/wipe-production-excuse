@@ -8,6 +8,8 @@ import os
 
 ENTRY = "It was just the staging database. The one called prod-staging. In production."
 
+assert 1 <= len(ENTRY) <= 140 and "\n" not in ENTRY, "ENTRY must be a single line of 1-140 chars"
+
 
 def main() -> None:
     output_path = "/output/entry.txt"
